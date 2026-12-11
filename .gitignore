@@ -7,3 +7,6 @@ out/
 .workbuddy-ai/
 tsconfig.tsbuildinfo
 *.log
+
+# Word 打开文档时生成的锁文件
+~$*

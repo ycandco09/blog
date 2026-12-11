@@ -15,6 +15,40 @@ export interface Heading {
   level: 1 | 2 | 3 | 4 | 5 | 6;
 }
 
+// GitHub Pages 是子路径部署（/blog/），而正文里的站内链接通常写成 /blog/xxx。
+// 这里统一补上 basePath，否则导出后的链接会 404。
+const BASE_PATH =
+  process.env.GITHUB_PAGES === "true"
+    ? `/${process.env.GITHUB_REPO_NAME || "blog"}`
+    : "";
+
+interface HastNode {
+  type?: string;
+  tagName?: string;
+  properties?: Record<string, unknown>;
+  children?: HastNode[];
+}
+
+function walkTree(node: HastNode, fn: (n: HastNode) => void) {
+  fn(node);
+  if (Array.isArray(node.children)) {
+    for (const child of node.children) walkTree(child, fn);
+  }
+}
+
+function rehypeBasePath() {
+  return (tree: HastNode) => {
+    if (!BASE_PATH) return;
+    walkTree(tree, (node) => {
+      if (node.tagName !== "a" || !node.properties) return;
+      const href = node.properties.href;
+      if (typeof href !== "string") return;
+      if (!href.startsWith("/") || href.startsWith("//")) return;
+      node.properties.href = `${BASE_PATH}${href}`;
+    });
+  };
+}
+
 export async function renderMarkdown(mdContent: string): Promise<string> {
   const result = await unified()
     .use(remarkParse)
@@ -28,6 +62,7 @@ export async function renderMarkdown(mdContent: string): Promise<string> {
     .use(rehypeKatex)
     .use(rehypeHighlight)
     .use(rehypeSlug)
+    .use(rehypeBasePath)
     .use(rehypeStringify)
     .process(mdContent);
 
