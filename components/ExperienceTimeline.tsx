@@ -7,7 +7,7 @@ export function ExperienceTimeline({
 }) {
   return (
     <section>
-      <h2 className="text-2xl font-bold mb-6">💼 工作经历</h2>
+      <h2 className="text-2xl font-bold mb-6">💼 实战与项目经历</h2>
       <div className="relative border-l-2 border-[var(--color-border)] pl-6 space-y-8">
         {experiences.map((exp, i) => (
           <div key={i} className="relative">
@@ -24,7 +24,7 @@ export function ExperienceTimeline({
               {exp.period}
             </p>
             {exp.description && (
-              <p className="text-sm text-[var(--color-text-secondary)] mt-2">
+              <p className="text-sm text-[var(--color-text-secondary)] mt-2 whitespace-pre-line leading-relaxed">
                 {exp.description}
               </p>
             )}

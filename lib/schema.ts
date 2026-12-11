@@ -69,6 +69,7 @@ const CertificationSchema = z.object({
 export const ResumeSchema = z.object({
   name: z.string().min(1),
   title: z.string().min(1),
+  bio: z.string().optional(),
   email: z.string().email().optional(),
   github: z.string().optional(),
   blog: z.string().optional(),

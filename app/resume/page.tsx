@@ -21,6 +21,12 @@ export default function ResumePage() {
       <main className="max-w-4xl mx-auto px-4 py-12">
         <ResumeHeader resume={resume} />
 
+        {resume.bio && (
+          <p className="mt-6 text-sm leading-relaxed text-[var(--color-text-secondary)] whitespace-pre-line">
+            {resume.bio}
+          </p>
+        )}
+
         <div className="grid md:grid-cols-3 gap-8 mt-8">
           <div className="md:col-span-2 space-y-10">
             {resume.experience.length > 0 && (

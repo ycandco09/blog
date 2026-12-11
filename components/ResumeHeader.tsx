@@ -1,5 +1,11 @@
 import type { Resume } from "@/lib/schema";
 
+// frontmatter 里的地址可能写成 "github.com/xxx" 或 "https://xxx"，
+// 统一补协议，避免出现 https://https:// 这种坏链。
+function toUrl(addr: string) {
+  return /^https?:\/\//i.test(addr) ? addr : `https://${addr}`;
+}
+
 export function ResumeHeader({ resume }: { resume: Resume }) {
   return (
     <header className="pb-8 border-b border-[var(--color-border)]">
@@ -25,7 +31,7 @@ export function ResumeHeader({ resume }: { resume: Resume }) {
           )}
           {resume.github && (
             <a
-              href={`https://${resume.github}`}
+              href={toUrl(resume.github)}
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-600 dark:text-blue-400 hover:underline"
@@ -35,7 +41,7 @@ export function ResumeHeader({ resume }: { resume: Resume }) {
           )}
           {resume.blog && (
             <a
-              href={`https://${resume.blog}`}
+              href={toUrl(resume.blog)}
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-600 dark:text-blue-400 hover:underline"
