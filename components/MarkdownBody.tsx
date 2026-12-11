@@ -8,7 +8,7 @@ export function MarkdownBody({ html }: MarkdownBodyProps) {
       className="prose prose-gray dark:prose-invert max-w-none
         prose-headings:scroll-mt-20
         prose-pre:bg-gray-900 dark:prose-pre:bg-gray-950
-        prose-code:font-jetbrains prose-code:text-sm prose-code:before:content-none prose-code:after:content-none
+        prose-code:font-mono prose-code:text-sm prose-code:before:content-none prose-code:after:content-none
         prose-pre:rounded-lg
         prose-img:rounded-lg prose-img:my-6
         prose-table:border-collapse

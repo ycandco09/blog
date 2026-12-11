@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ParsedBlogPost } from "@/lib/content";
 import { categories } from "@/config/categories";
 import { formatDate } from "@/lib/utils";
@@ -52,13 +53,15 @@ export function PostHeader({ post }: { post: ParsedBlogPost }) {
 
       <div className="flex flex-wrap gap-1.5 mb-6">
         {post.tags.map((tag) => (
-          <span
+          <Link
             key={tag}
+            href={`/search?q=${encodeURIComponent(tag)}`}
             className="px-2 py-0.5 text-xs rounded-md bg-gray-100 dark:bg-gray-800
-              text-[var(--color-text-secondary)]"
+              text-[var(--color-text-secondary)] hover:text-blue-600
+              dark:hover:text-blue-400 transition-colors"
           >
             #{tag}
-          </span>
+          </Link>
         ))}
       </div>
     </header>

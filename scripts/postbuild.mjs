@@ -8,8 +8,11 @@ const root = path.resolve(__dirname, "..");
 
 const githubPages = process.env.GITHUB_PAGES === "true";
 const repoName = process.env.GITHUB_REPO_NAME || "blog";
+// GitHub Actions 里 GITHUB_REPOSITORY 形如 owner/repo，用它推出站点域名，
+// 避免 sitemap / RSS 里出现占位的 username
+const repoOwner = (process.env.GITHUB_REPOSITORY || "").split("/")[0];
 const BASE_URL = githubPages
-  ? `https://${process.env.GITHUB_USER || "username"}.github.io/${repoName}`
+  ? `https://${process.env.GITHUB_USER || repoOwner || "username"}.github.io/${repoName}`
   : process.env.NEXT_PUBLIC_SITE_URL || "https://your-domain.com";
 
 function getMdFiles(dir) {
@@ -30,6 +33,68 @@ function getMdFiles(dir) {
 
 function countMdFiles(dir) {
   return getMdFiles(dir).length;
+}
+
+function escapeXml(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function generateFeed() {
+  const blogDir = path.join(root, "content", "blog");
+  const items = [];
+
+  for (const filePath of getMdFiles(blogDir)) {
+    const raw = fs.readFileSync(filePath, "utf-8");
+    const { data } = matter(raw);
+    if (data.draft || !data.title) continue;
+
+    const slug = data.slug || path.basename(filePath, ".md");
+    const category = data.category || path.basename(path.dirname(filePath));
+    const url = `${BASE_URL}/blog/${category}/${slug}`;
+
+    items.push({
+      title: data.title,
+      url,
+      description: data.description || "",
+      date: data.updated || data.date,
+      category,
+    });
+  }
+
+  items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    "  <channel>",
+    "    <title>安全技术博客</title>",
+    `    <link>${escapeXml(BASE_URL)}</link>`,
+    "    <description>网络安全研究者的技术笔记、研究素材归档与专业能力展示</description>",
+    "    <language>zh-CN</language>",
+    `    <atom:link href="${escapeXml(BASE_URL)}/feed.xml" rel="self" type="application/rss+xml" />`,
+    ...items.map(
+      (item) => `    <item>
+      <title>${escapeXml(item.title)}</title>
+      <link>${escapeXml(item.url)}</link>
+      <guid isPermaLink="true">${escapeXml(item.url)}</guid>
+      <category>${escapeXml(item.category)}</category>
+      <pubDate>${new Date(item.date).toUTCString()}</pubDate>
+      <description>${escapeXml(item.description)}</description>
+    </item>`
+    ),
+    "  </channel>",
+    "</rss>",
+    "",
+  ].join("\n");
+
+  const outDir = path.join(root, "out");
+  fs.writeFileSync(path.join(outDir, "feed.xml"), xml);
+  console.log(`  RSS: ${items.length} items`);
 }
 
 function generateSitemap() {
@@ -124,6 +189,7 @@ function main() {
   }
 
   generateSitemap();
+  generateFeed();
 
   const outDir = path.join(root, "out");
   if (fs.existsSync(outDir)) {

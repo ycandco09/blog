@@ -21,10 +21,13 @@ export async function renderMarkdown(mdContent: string): Promise<string> {
     .use(remarkGfm)
     .use(remarkMath)
     .use(remarkRehype, { allowDangerousHtml: false })
+    // 先净化再渲染公式/高亮：
+    // rehype-sanitize 会把 KaTeX 生成的 class 与 MathML 结构全部剥掉，
+    // 导致公式变成重复的纯文本。放在这里既能防 XSS，又不会破坏后续产物。
+    .use(rehypeSanitize)
     .use(rehypeKatex)
     .use(rehypeHighlight)
     .use(rehypeSlug)
-    .use(rehypeSanitize)
     .use(rehypeStringify)
     .process(mdContent);
 

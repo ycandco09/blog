@@ -4,7 +4,7 @@ description: "glibc malloc/free 核心实现源码注释版，方便逆向分析
 category: Pwn
 type: material
 file_path: /materials/Pwn/glibc-heap-analysis.pdf
-size: 2.3MB
+size: 49KB
 date: 2024-02-10
 tags: [glibc, heap, source-code]
 ---

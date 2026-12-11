@@ -6,5 +6,4 @@ export interface SearchEntry {
   tags: string[];
   type: string;
   excerpt: string;
-  content: string;
 }

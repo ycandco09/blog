@@ -172,3 +172,23 @@ export function getResume(): Resume {
 
   return parsed.data;
 }
+
+/** 站点统计：文章数、资料数、分类数、正文总字数（构建时算一次） */
+export function getSiteStats() {
+  const posts = getPublishedPosts();
+  const materials = getAllMaterials();
+
+  let words = 0;
+  for (const post of posts) {
+    const raw = fs.readFileSync(post.filePath, "utf-8");
+    const { content } = matter(raw);
+    words += content.replace(/\s/g, "").length;
+  }
+
+  return {
+    posts: posts.length,
+    materials: materials.length,
+    categories: new Set(posts.map((p) => p.category)).size,
+    words,
+  };
+}

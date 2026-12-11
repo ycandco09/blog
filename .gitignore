@@ -1,4 +1,9 @@
 node_modules/
 .next/
+.next-dev/
 out/
 .env.local
+.tmp-shot/
+.workbuddy-ai/
+tsconfig.tsbuildinfo
+*.log

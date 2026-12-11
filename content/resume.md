@@ -19,7 +19,7 @@ skills:
       - "C/C++"
   - name: "工具链"
     items:
-      - "Yakit + Chrom mcp"
+      - "Yakit + Chrome MCP"
       - "Claude code + Codex"
       - "IDA Pro + wxapkg"
       - "Proxifier"

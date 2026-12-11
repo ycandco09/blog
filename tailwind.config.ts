@@ -18,8 +18,25 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "sans-serif"],
-        mono: ["var(--font-jetbrains)", "JetBrains Mono", "monospace"],
+        // 使用系统字体栈：中文直接命中苹方/微软雅黑，
+        // 同时去掉构建期对 Google Fonts 的依赖（国内网络经常拿不到）。
+        sans: [
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "PingFang SC",
+          "Hiragino Sans GB",
+          "Microsoft YaHei",
+          "sans-serif",
+        ],
+        mono: [
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Consolas",
+          "Liberation Mono",
+          "monospace",
+        ],
       },
       borderRadius: {
         card: "8px",
@@ -29,10 +46,12 @@ export default {
           css: {
             maxWidth: "none",
             pre: {
-              fontFamily: "JetBrains Mono, monospace",
+              fontFamily:
+                "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
             },
             code: {
-              fontFamily: "JetBrains Mono, monospace",
+              fontFamily:
+                "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
             },
           },
         },

@@ -32,3 +32,58 @@
     scroll-behavior: smooth;
   }
 }
+
+/* ---- 代码块增强：语言标签 + 复制按钮（由 CodeBlockEnhancer 注入） ---- */
+.prose pre.code-block {
+  position: relative;
+  padding-top: 2.2rem;
+}
+
+.code-lang {
+  position: absolute;
+  top: 0.65rem;
+  left: 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  user-select: none;
+}
+
+.code-copy {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.55rem;
+  padding: 3px 9px;
+  font-size: 11px;
+  line-height: 1.5;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #d1d5db;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.prose pre:hover .code-copy,
+.code-copy:focus-visible {
+  opacity: 1;
+}
+
+.code-copy:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.code-copy.is-done {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+/* 触屏设备没有 hover，复制按钮常驻 */
+@media (hover: none) {
+  .code-copy {
+    opacity: 0.9;
+  }
+}

@@ -1,22 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { GlobalShortcut } from "@/components/GlobalShortcut";
+import "katex/dist/katex.min.css";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-  weight: ["400", "500", "600"],
-});
 
 export const metadata: Metadata = {
   title: {
@@ -24,6 +12,20 @@ export const metadata: Metadata = {
     template: "%s | 安全技术博客",
   },
   description: "网络安全研究者的技术笔记、研究素材归档与专业能力展示",
+  keywords: ["网络安全", "CTF", "二进制安全", "Web安全", "逆向工程", "技术博客"],
+  authors: [{ name: "薛易灿" }],
+  openGraph: {
+    type: "website",
+    locale: "zh_CN",
+    siteName: "安全技术博客",
+    title: "安全技术博客",
+    description: "网络安全研究者的技术笔记、研究素材归档与专业能力展示",
+  },
+  alternates: {
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
 };
 
 export default function RootLayout({
@@ -34,7 +36,6 @@ export default function RootLayout({
   return (
     <html
       lang="zh-CN"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col bg-[var(--color-bg)] text-[var(--color-text)] transition-colors">
@@ -44,8 +45,18 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50
+              focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-600 focus:text-white focus:text-sm"
+          >
+            跳到主要内容
+          </a>
+          <GlobalShortcut />
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main id="main" className="flex-1">
+            {children}
+          </main>
           <Footer />
         </ThemeProvider>
       </body>

@@ -6,9 +6,13 @@ import { BreadcrumbSchema } from "@/components/BreadcrumbSchema";
 import { ArticleSchema } from "@/components/ArticleSchema";
 import { PostHeader } from "@/components/PostHeader";
 import { TableOfContents } from "@/components/TableOfContents";
+import { MobileTOC } from "@/components/MobileTOC";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { MarkdownBody } from "@/components/MarkdownBody";
+import { CodeBlockEnhancer } from "@/components/CodeBlockEnhancer";
 import { SeriesNav } from "@/components/SeriesNav";
+import { PostNav } from "@/components/PostNav";
+import { BackToTop } from "@/components/BackToTop";
 import { getPostBreadcrumbs } from "@/lib/breadcrumb";
 
 export const dynamicParams = false;
@@ -60,12 +64,23 @@ export default async function BlogPostPage({
 
   const breadcrumbs = getPostBreadcrumbs(post.category, post.title);
 
+  // 按发布时间排序后取相邻两篇
+  const ordered = getPublishedPosts().sort(
+    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+  );
+  const index = ordered.findIndex(
+    (p) => p.category === post.category && p.slug === post.slug
+  );
+  const prev = index > 0 ? ordered[index - 1] : undefined;
+  const next = index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : undefined;
+
   return (
     <>
       <ArticleSchema post={post} />
       <BreadcrumbSchema items={breadcrumbs} />
 
       <ReadingProgress />
+      <CodeBlockEnhancer />
 
       <article className="max-w-4xl mx-auto px-4 py-8">
         <BreadcrumbNav items={breadcrumbs} />
@@ -79,12 +94,16 @@ export default async function BlogPostPage({
           </aside>
 
           <div className="flex-1 min-w-0">
+            <MobileTOC headings={post.headings} />
             <MarkdownBody html={post.html} />
+            <PostNav prev={prev} next={next} />
           </div>
         </div>
 
         {post.series && <SeriesNav post={post} />}
       </article>
+
+      <BackToTop />
     </>
   );
 }
